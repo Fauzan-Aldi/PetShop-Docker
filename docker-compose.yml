@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    networks:
+      - mynet
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: petshop_db
+      MYSQL_USER: petshop_user
+      MYSQL_PASSWORD: petshop_pass
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - mynet
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_USER: petshop_user
+      PMA_PASSWORD: petshop_pass
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+    networks:
+      - mynet
+
+networks:
+  mynet:
+
+volumes:
+  db_data:
